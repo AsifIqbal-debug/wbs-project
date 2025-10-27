@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WBS Gantt Chart Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Enterprise Application<br>WBS</h1>
+            <div class="header-controls">
+                <div class="user-info">
+                    <span id="userGreeting">👤 Guest</span>
+                    <span id="userRole" class="user-badge">General</span>
+                </div>
+                <div class="project-selector">
+                    <select id="projectSelect" class="project-dropdown">
+                        <option value="">Select Project...</option>
+                    </select>
+                    <button id="newProjectBtn" class="btn-icon" title="New Project">➕</button>
+                    <button id="deleteProjectBtn" class="btn-icon" title="Delete Project">🗑️</button>
+                </div>
+                <div class="header-actions">
+                    <button id="addTaskBtn" class="btn btn-primary">
+                        <span>➕</span> Add Task
+                    </button>
+                    <button id="exportExcelBtn" class="btn btn-success">
+                        <span>📥</span> Export to Excel
+                    </button>
+                    <button id="logoutBtn" class="btn btn-secondary">
+                        <span>🚪</span> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - WBS Tree -->
+            <div class="wbs-panel">
+                <div class="panel-header">
+                    <h2>WBS Structure</h2>
+                </div>
+                <div id="wbsTree" class="wbs-tree"></div>
+            </div>
+
+            <!-- Right Panel - Gantt Chart -->
+            <div class="gantt-panel">
+                <div class="panel-header">
+                    <h2>Gantt Chart</h2>
+                    <div class="zoom-controls">
+                        <button id="zoomInBtn" class="btn-icon">🔍+</button>
+                        <button id="zoomOutBtn" class="btn-icon">🔍-</button>
+                    </div>
+                </div>
+                <div class="gantt-container">
+                    <div id="ganttHeader" class="gantt-header"></div>
+                    <div id="ganttChart" class="gantt-chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit Task -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Task</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskName">Task Name:</label>
+                    <input type="text" id="taskName" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskId">WBS ID:</label>
+                    <input type="text" id="taskId" placeholder="e.g., 1.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" id="startDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="endDate">End Date:</label>
+                    <input type="date" id="endDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="duration">Duration (days):</label>
+                    <input type="number" id="duration" min="1" value="1" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="progress">Progress (%):</label>
+                    <input type="number" id="progress" min="0" max="100" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="assignee">Assignee:</label>
+                    <input type="text" id="assignee">
+                </div>
+                <div class="form-group">
+                    <label for="parentTask">Parent Task:</label>
+                    <select id="parentTask">
+                        <option value="">None (Root Level)</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for New Project -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="projectModalTitle">Create New Project</h2>
+                <span class="close-project">&times;</span>
+            </div>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="projectName">Project Name:</label>
+                    <input type="text" id="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">Description:</label>
+                    <textarea id="projectDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Project</button>
+                    <button type="button" id="cancelProjectBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Include SQL.js library for SQLite database -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <!-- Include SheetJS library for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - WBS Application</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Enterprise Application<br>WBS</h1>
+                <p>Work Breakdown Structure Management</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showLogin()">Login</button>
+                <button class="tab-btn" onclick="showRegister()">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <h2>Login to Your Account</h2>
+                
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" required placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="btn-submit">Login</button>
+                
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" onclick="showRegister(); return false;">Register here</a></p>
+                </div>
+            </form>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <h2>Create New Account</h2>
+                
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" required placeholder="Choose a username">
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required placeholder="Choose a password" minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" required placeholder="Confirm your password" minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="regRole">User Role</label>
+                    <select id="regRole" required>
+                        <option value="">Select Role...</option>
+                        <option value="General">General User</option>
+                        <option value="Admin">Administrator</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Register</button>
+                
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" onclick="showLogin(); return false;">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Include SQL.js library for SQLite database -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
