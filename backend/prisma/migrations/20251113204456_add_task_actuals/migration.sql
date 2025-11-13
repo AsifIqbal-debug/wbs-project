@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Task" ADD COLUMN "actualEnd" DATETIME;
+ALTER TABLE "Task" ADD COLUMN "actualStart" DATETIME;
+ALTER TABLE "Task" ADD COLUMN "jiraId" TEXT;
+ALTER TABLE "Task" ADD COLUMN "uatDate" DATETIME;

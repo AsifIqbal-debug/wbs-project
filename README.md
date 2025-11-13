@@ -1,10 +1,10 @@
 # WBS Gantt Chart Application
 
-A comprehensive Work Breakdown Structure (WBS) application with interactive Gantt Chart visualization and Excel export functionality.
+A comprehensive Work Breakdown Structure (WBS) application with interactive Gantt Chart visualization, project management, team coordination, and Excel export functionality.
 
 ## Features
 
-✨ **Key Features:**
+✨ **Core Features:**
 - 📊 **Interactive Gantt Chart** - Visual timeline representation of tasks
 - 🌳 **WBS Tree Structure** - Hierarchical task organization with parent-child relationships
 - ➕ **Task Management** - Add, edit, and delete tasks with full details
@@ -14,50 +14,136 @@ A comprehensive Work Breakdown Structure (WBS) application with interactive Gant
 - 🎨 **Modern UI** - Beautiful gradient design with responsive layout
 - 📱 **Mobile Responsive** - Works on all screen sizes
 
+✨ **Project & Category Management (NEW):**
+- 📁 **Full Project CRUD** - Create, Read, Update, Delete projects
+- 📂 **Category Management** - Organize projects with customizable categories
+- 🔍 **Search & Filter** - Real-time search and category-based filtering
+- 🏷️ **Color-Coded Categories** - Visual organization with custom colors
+- 👥 **Team Assignment** - Assign projects to multiple teams
+- 📊 **Project Analytics** - View team counts and project metadata
+- ✅ **Data Integrity** - Cascade delete with data validation
+
+✨ **Team Management:**
+- 👥 **Team Board** - View and manage all teams
+- 🤝 **Team Profiles** - Detailed team information and project assignments
+- 📋 **Team Projects** - Organized by category within teams
+- ➕ **Project Assignment** - Assign available projects to teams
+- 🗑️ **Project Removal** - Remove projects from teams
+
 ## Getting Started
 
 ### Prerequisites
 - A modern web browser (Chrome, Firefox, Safari, Edge)
 - No installation required - it's a standalone HTML application!
 
-### Usage
+### User Roles
 
-1. **Open the Application**
-   - Simply open `index.html` in your web browser
-   - Or double-click the file to launch it
+**Admin** has full access to:
+- All task management features
+- Project creation and management
+- Category management
+- Team management
+- Data export
 
-2. **Add Tasks**
-   - Click the "➕ Add Task" button
-   - Fill in task details:
-     - Task Name
-     - WBS ID (e.g., 1.0, 1.1, 2.0)
-     - Start and End dates
-     - Progress percentage
-     - Assignee name
-     - Parent task (for hierarchical structure)
-   - Click "Save Task"
+**General User** can:
+- View tasks and charts
+- View team information
+- View project details
 
-3. **Edit Tasks**
-   - Click the ✏️ edit icon on any task in the WBS tree
-   - Modify the details
-   - Save changes
+### Quick Start Guide
 
-4. **Delete Tasks**
-   - Click the 🗑️ delete icon on any task
-   - Confirm deletion (this will also remove child tasks)
+#### 1. Login
+- Enter your full name
+- Select your role (Admin for full access)
+- Click "Login"
 
-5. **View Gantt Chart**
-   - The Gantt chart automatically updates with your tasks
-   - Use zoom controls (🔍+ and 🔍-) to adjust the view
-   - Click on task bars to edit them
-   - Today's date is highlighted in yellow
+#### 2. Create Projects (Admin Only)
+- Click **"📁 Manage Projects"** tab
+- Click "Create your first project" or "Create Project" button
+- Enter project name and description
+- Select an optional category
+- Click "Create Project"
 
-6. **Export to Excel**
-   - Click "📥 Export to Excel"
-   - Download includes:
-     - Complete task list with all details
-     - Project summary statistics
-   - File is named with current date: `WBS_Gantt_Chart_YYYY-MM-DD.xlsx`
+#### 3. Create Categories (Admin Only)
+- Click **"📂 Manage Categories"** tab
+- Click "Create your first category" or new category button
+- Enter category name and select a color
+- Click "Save Category"
+
+#### 4. Manage Teams (Admin Only)
+- Click **"👥 Team Board"** tab
+- Click "➕ Create Team" button
+- Enter team name and description
+- Click "Save Team"
+- Click on a team card to view and assign projects
+
+#### 5. Add Tasks
+- Click **"📋 Task List"** tab
+- Select a project from the dropdown (or create one first)
+- Click "➕ Add Task"
+- Fill in task details:
+  - Task Name *
+  - WBS ID (e.g., 1.0, 1.1) *
+  - Start and End dates *
+  - Progress percentage
+  - Assignee name
+  - Parent task (for hierarchy)
+- Click "Save Task"
+
+#### 6. View Project Timeline
+- Click **"📊 Gantt Chart"** tab
+- Use zoom controls (🔍+, 🔍-) to adjust timeline
+- Drag task bars to reschedule
+- Today's date is highlighted in yellow
+- Weekends are shown in light gray
+
+#### 7. Export Data
+- Click **"📥 Export to Excel"** button
+- File downloads as `WBS_Gantt_Chart_YYYY-MM-DD.xlsx`
+- Includes all tasks and project summary
+
+### Usage Examples
+
+#### Example 1: Complete Project Setup
+```
+1. Create a category → "Enterprise Projects"
+2. Create a project → "SAP Implementation"
+3. Assign to category
+4. Create a team → "IT Department"
+5. Assign project to team
+6. Add tasks to the project
+7. View in Gantt chart
+8. Track progress
+9. Export to Excel
+```
+
+#### Example 2: Search and Filter
+```
+1. Click "📁 Manage Projects"
+2. Type "SAP" in search box
+3. Projects matching "SAP" appear instantly
+4. Filter by category using dropdown
+5. Clear filters with "Clear Filters" button
+```
+
+#### Example 3: Update Project Details
+```
+1. Click "📁 Manage Projects"
+2. Find project in table
+3. Click "✏️ Edit" button
+4. Modify project name or category
+5. Click "Update Project"
+```
+
+## Documentation
+
+Comprehensive documentation is available:
+
+- **CRUD_OPERATIONS.md** - Complete guide to project and category management
+- **CRUD_QUICK_REFERENCE.md** - Quick reference with cheat sheets
+- **FEATURE_OVERVIEW.md** - Visual overview and workflow examples
+- **IMPLEMENTATION_SUMMARY.md** - Technical architecture and implementation
+- **TEST_CREDENTIALS.md** - Test login credentials
 
 ## Project Structure
 

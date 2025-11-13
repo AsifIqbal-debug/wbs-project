@@ -1,9 +1,15 @@
+# Build artifacts
+dist/
+
 # Node modules
 node_modules/
 
 # Database files
 *.db
 *.sqlite
+
+# Environment files
+*.env
 
 # OS files
 .DS_Store
